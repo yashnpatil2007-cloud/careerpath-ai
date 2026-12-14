@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import DemoModeBanner from '../components/DemoModeBanner'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import CareerChatbot from '../components/CareerChatbot'
 
 export default function MainLayout() {
   const { pathname, hash } = useLocation()
@@ -29,6 +30,7 @@ export default function MainLayout() {
         <Outlet />
       </main>
       <Footer />
+      <CareerChatbot />
     </div>
   )
 }

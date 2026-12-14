@@ -35,6 +35,7 @@ import {
 } from '../services/recommendationEngine'
 import { SKILL_DEFINITIONS } from '../data/assessmentOptions'
 import StatusAlert from '../components/StatusAlert'
+import { openCareerChatbot } from '../components/CareerChatbot'
 
 export default function DashboardPage() {
   const { user, profile, isDemoMode, refreshProfile } = useAuth()
@@ -159,6 +160,14 @@ export default function DashboardPage() {
               <ClipboardCheck className="h-4 w-4" />
               <span>{hasSavedAssessment ? 'Retake Assessment' : 'Start Assessment'}</span>
             </Link>
+            <button
+              type="button"
+              onClick={() => openCareerChatbot()}
+              className="btn-accent"
+            >
+              <Sparkles className="h-4 w-4" />
+              <span>Ask AI Counselor</span>
+            </button>
             <Link to="/explore" className="btn-secondary">
               <Compass className="h-4 w-4" />
               <span>Explore Careers</span>

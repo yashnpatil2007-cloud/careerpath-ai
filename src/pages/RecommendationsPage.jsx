@@ -10,6 +10,7 @@ import {
   Info,
   Loader2,
   RefreshCw,
+  Sparkles,
   TrendingUp,
 } from 'lucide-react'
 import {
@@ -28,6 +29,7 @@ import {
   SAMPLE_DEMO_ASSESSMENT,
 } from '../services/recommendationEngine'
 import StatusAlert from '../components/StatusAlert'
+import { openCareerChatbot } from '../components/CareerChatbot'
 
 export default function RecommendationsPage() {
   const { user } = useAuth()
@@ -164,10 +166,26 @@ export default function RecommendationsPage() {
             </p>
           </div>
 
-          <Link to="/assessment" className="btn-secondary shrink-0">
-            <RefreshCw className="h-4 w-4" />
-            <span>Update Assessment</span>
-          </Link>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() =>
+                openCareerChatbot(
+                  selectedCareer
+                    ? `Explain why ${selectedCareer.title} matches my profile and suggest a 3-month learning roadmap.`
+                    : ''
+                )
+              }
+              className="btn-accent"
+            >
+              <Sparkles className="h-4 w-4" />
+              <span>Ask AI Counselor</span>
+            </button>
+            <Link to="/assessment" className="btn-secondary">
+              <RefreshCw className="h-4 w-4" />
+              <span>Update Assessment</span>
+            </Link>
+          </div>
         </div>
 
         {/* Transparency Notice */}

@@ -61,17 +61,31 @@ CareerPath AI is a modern EdTech SaaS web application built as an academic final
 
 ---
 
-## Netlify Deployment
+## Deployment (Vercel / Netlify Frontend + Render AI Backend)
 
-The repository includes `netlify.toml` and `public/_redirects`:
-- **Build command:** `npm run build`
-- **Publish directory:** `dist`
-- **SPA Routing:** All routes redirect to `/index.html` with status `200`.
+### Frontend on Vercel or Netlify
+- **Vercel:** Pre-configured via `vercel.json` (`framework: "vite"`, `buildCommand: "npm run build"`, `outputDirectory: "dist"`, SPA rewrites).
+- **Netlify:** Pre-configured via `netlify.toml` and `public/_redirects`.
 
-In Netlify's **Site Configuration → Environment Variables**, add:
-- `VITE_SUPABASE_URL`
-- `VITE_SUPABASE_ANON_KEY`
+Set these Frontend Environment Variables:
+- `VITE_SUPABASE_URL` *(optional — omit for local Demo Mode)*
+- `VITE_SUPABASE_ANON_KEY` *(optional — omit for local Demo Mode)*
+- `VITE_CHAT_API_URL` *(your Render backend URL, e.g. `https://careerpath-ai-backend.onrender.com`)*
 - *(Optional future ML API)* `VITE_ML_API_URL`
+
+### AI Career Counselor Backend on Render (`backend/`)
+The `backend/` Express server powers the **CareerPath AI Counselor** chatbot using Google Gemini (`GEMINI_API_KEY`) and receives the student's assessment context securely without exposing API keys in the browser.
+
+1. On Render, create a **New Web Service** (or Blueprint using `render.yaml`) connected to this GitHub repo:
+   - **Root Directory:** `backend`
+   - **Build Command:** `npm install`
+   - **Start Command:** `npm start`
+   - **Health Check Path:** `/health`
+2. Add Environment Variables on Render:
+   - `GEMINI_API_KEY` — from Google AI Studio (`https://aistudio.google.com/`)
+   - `GEMINI_MODEL` — `gemini-2.5-flash` (optional)
+   - `ALLOWED_ORIGINS` — your Vercel URL (e.g. `https://careerpath-ai.vercel.app`)
+3. Copy your Render service URL and set `VITE_CHAT_API_URL` in Vercel, then redeploy the frontend.
 
 ---
 
