@@ -5,7 +5,10 @@ import cors from 'cors'
 const app = express()
 const PORT = Number(process.env.PORT) || 5000
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY?.trim() || ''
-const GEMINI_MODEL = process.env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash'
+const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite'
+const rawModel = process.env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL
+const GEMINI_MODEL =
+  rawModel === 'gemini-2.5-flash' ? DEFAULT_GEMINI_MODEL : rawModel
 
 const allowedOrigins = (process.env.ALLOWED_ORIGINS || '')
   .split(',')

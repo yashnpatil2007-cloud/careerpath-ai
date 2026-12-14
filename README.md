@@ -83,7 +83,7 @@ The `backend/` Express server powers the **CareerPath AI Counselor** chatbot usi
    - **Health Check Path:** `/health`
 2. Add Environment Variables on Render:
    - `GEMINI_API_KEY` — from Google AI Studio (`https://aistudio.google.com/`)
-   - `GEMINI_MODEL` — `gemini-2.5-flash` (optional)
+   - `GEMINI_MODEL` — `gemini-3.5-flash-lite` (optional)
    - `ALLOWED_ORIGINS` — your Vercel URL (e.g. `https://careerpath-ai.vercel.app`)
 3. Copy your Render service URL and set `VITE_CHAT_API_URL` in Vercel, then redeploy the frontend.
 
