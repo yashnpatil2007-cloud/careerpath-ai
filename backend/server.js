@@ -65,6 +65,14 @@ function buildSystemInstruction(studentContext) {
   return `${basePrompt}\n\nStudent Assessment Profile (use this to personalize your guidance):\n${JSON.stringify(summary, null, 2)}`
 }
 
+app.get('/', (_req, res) => {
+  res.json({
+    status: 'ok',
+    service: 'careerpath-ai-backend',
+    endpoints: ['/health', '/api/chat'],
+  })
+})
+
 app.get('/health', (_req, res) => {
   res.json({
     status: 'ok',
@@ -152,6 +160,6 @@ app.post('/api/chat', async (req, res) => {
   }
 })
 
-app.listen(PORT, () => {
-  console.log(`CareerPath AI backend listening on port ${PORT}`)
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`CareerPath AI backend listening on 0.0.0.0:${PORT}`)
 })
