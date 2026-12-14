@@ -34,6 +34,20 @@ export function openCareerChatbot(initialPrompt = '') {
   )
 }
 
+function renderInlineBold(text) {
+  const parts = String(text || '').split(/(\*\*.*?\*\*)/g)
+  return parts.map((part, pIdx) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <strong key={pIdx} className="font-semibold text-navy-900">
+          {part.slice(2, -2)}
+        </strong>
+      )
+    }
+    return <span key={pIdx}>{part}</span>
+  })
+}
+
 function FormattedMessage({ text }) {
   const lines = String(text || '').split('\n')
   return (
@@ -41,21 +55,16 @@ function FormattedMessage({ text }) {
       {lines.map((line, idx) => {
         const trimmed = line.trim()
         if (!trimmed) return <div key={idx} className="h-1" />
-        const parts = trimmed.split(/(\*\*.*?\*\*)/g)
-        return (
-          <p key={idx}>
-            {parts.map((part, pIdx) => {
-              if (part.startsWith('**') && part.endsWith('**')) {
-                return (
-                  <strong key={pIdx} className="font-semibold text-navy-900">
-                    {part.slice(2, -2)}
-                  </strong>
-                )
-              }
-              return <span key={pIdx}>{part}</span>
-            })}
-          </p>
-        )
+        const bulletMatch = trimmed.match(/^[-*•]\s+(.*)$/)
+        if (bulletMatch) {
+          return (
+            <div key={idx} className="flex items-start gap-2 pl-1">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500" />
+              <p className="flex-1">{renderInlineBold(bulletMatch[1])}</p>
+            </div>
+          )
+        }
+        return <p key={idx}>{renderInlineBold(trimmed)}</p>
       })}
     </div>
   )
@@ -149,6 +158,26 @@ export default function CareerChatbot() {
     try {
       const result = await sendCareerChatMessage({
         messages: nextHistory,
+        studentContext,
+      })
+      setMessages((prev) => [
+        ...prev,
+        { role: 'assistant', content: result.reply },
+      ])
+    } catch (err) {
+      setErrorMsg(err.message || 'Unable to get a response right now.')
+    } finally {
+      setSending(false)
+    }
+  }
+
+  const handleRetry = async () => {
+    if (sending || messages.length === 0) return
+    setErrorMsg('')
+    setSending(true)
+    try {
+      const result = await sendCareerChatMessage({
+        messages,
         studentContext,
       })
       setMessages((prev) => [
@@ -351,7 +380,18 @@ export default function CareerChatbot() {
 
             {errorMsg && (
               <StatusAlert variant="error" title="AI Counselor Error">
-                {errorMsg}
+                <p>{errorMsg}</p>
+                {messages.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleRetry}
+                    disabled={sending}
+                    className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-red-300 bg-white px-2.5 py-1 text-xs font-semibold text-red-800 hover:bg-red-50"
+                  >
+                    <RotateCcw className="h-3 w-3" />
+                    <span>Retry</span>
+                  </button>
+                )}
               </StatusAlert>
             )}
           </div>

@@ -108,52 +108,71 @@ app.post('/api/chat', async (req, res) => {
     parts: [{ text: String(msg.content || '').slice(0, 4000) }],
   }))
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-    GEMINI_MODEL
-  )}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`
+  const systemInstructionText = buildSystemInstruction(studentContext)
+  const candidateModels = Array.from(
+    new Set([GEMINI_MODEL, 'gemini-3.5-flash', GEMINI_MODEL])
+  )
 
   try {
-    const apiRes = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: buildSystemInstruction(studentContext) }],
-        },
-        contents,
-        generationConfig: {
-          temperature: 0.6,
-          maxOutputTokens: 900,
-        },
-      }),
-    })
+    let lastStatus = 502
+    let lastErrorMsg = 'Gemini API request failed.'
 
-    const data = await apiRes.json()
+    for (let i = 0; i < candidateModels.length; i += 1) {
+      const targetModel = candidateModels[i]
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+        targetModel
+      )}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`
 
-    if (!apiRes.ok) {
-      const apiMsg = data?.error?.message || 'Gemini API request failed.'
-      return res.status(apiRes.status >= 400 ? apiRes.status : 502).json({
-        code: 'AI_PROVIDER_ERROR',
-        error: apiMsg,
+      const apiRes = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: systemInstructionText }],
+          },
+          contents,
+          generationConfig: {
+            temperature: 0.6,
+            maxOutputTokens: 900,
+          },
+        }),
       })
+
+      const data = await apiRes.json().catch(() => ({}))
+
+      if (apiRes.ok) {
+        const reply =
+          data?.candidates?.[0]?.content?.parts
+            ?.map((part) => part.text || '')
+            .join('')
+            .trim() || ''
+
+        if (reply) {
+          return res.json({
+            reply,
+            model: targetModel,
+          })
+        }
+        lastStatus = 502
+        lastErrorMsg = 'The AI provider returned an empty response. Please try rephrasing.'
+        break
+      }
+
+      lastStatus = apiRes.status
+      lastErrorMsg = data?.error?.message || 'Gemini API request failed.'
+
+      const isTransient = apiRes.status === 429 || apiRes.status === 503
+      if (!isTransient || i === candidateModels.length - 1) {
+        break
+      }
+
+      // Brief backoff before trying fallback model on high-demand spike
+      await new Promise((resolve) => setTimeout(resolve, 1000))
     }
 
-    const reply =
-      data?.candidates?.[0]?.content?.parts
-        ?.map((part) => part.text || '')
-        .join('')
-        .trim() || ''
-
-    if (!reply) {
-      return res.status(502).json({
-        code: 'EMPTY_AI_RESPONSE',
-        error: 'The AI provider returned an empty response. Please try rephrasing.',
-      })
-    }
-
-    return res.json({
-      reply,
-      model: GEMINI_MODEL,
+    return res.status(lastStatus >= 400 ? lastStatus : 502).json({
+      code: 'AI_PROVIDER_ERROR',
+      error: lastErrorMsg,
     })
   } catch (err) {
     return res.status(502).json({
