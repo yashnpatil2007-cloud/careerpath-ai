@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import {
   Bot,
   Loader2,
+  LogIn,
   MessageSquare,
   RotateCcw,
   Send,
   Sparkles,
   User,
+  UserPlus,
   X,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
@@ -72,6 +75,7 @@ function FormattedMessage({ text }) {
 
 export default function CareerChatbot() {
   const { user, isAuthenticated } = useAuth()
+  const navigate = useNavigate()
 
   const [isOpen, setIsOpen] = useState(false)
   const [messages, setMessages] = useState([])
@@ -82,6 +86,17 @@ export default function CareerChatbot() {
   const [studentContext, setStudentContext] = useState({ hasAssessment: false })
 
   const scrollRef = useRef(null)
+  const prevAuthRef = useRef(isAuthenticated)
+
+  useEffect(() => {
+    if (!prevAuthRef.current && isAuthenticated) {
+      setMessages((prev) =>
+        prev.some((m) => m.requiresAuth) ? [] : prev
+      )
+      setErrorMsg('')
+    }
+    prevAuthRef.current = isAuthenticated
+  }, [isAuthenticated])
 
   useEffect(() => {
     const onOpenChat = (event) => {
@@ -151,8 +166,22 @@ export default function CareerChatbot() {
 
     setErrorMsg('')
     const nextHistory = [...messages, { role: 'user', content: text }]
-    setMessages(nextHistory)
     if (typeof customText !== 'string') setInput('')
+
+    if (!isAuthenticated) {
+      setMessages([
+        ...nextHistory,
+        {
+          role: 'assistant',
+          requiresAuth: true,
+          content:
+            'Please **create your profile and log in first** so I can give you proper career guidance.\n\n- Click **Create Profile** below to register your student account\n- Or click **Login** if you already have an account (or to enter Demo Mode)\n\nOnce you are logged in, come back here and I will be ready to help!',
+        },
+      ])
+      return
+    }
+
+    setMessages(nextHistory)
     setSending(true)
 
     try {
@@ -226,11 +255,13 @@ export default function CareerChatbot() {
                   CareerPath AI Counselor
                 </h2>
                 <p className="text-[11px] text-indigo-200">
-                  {studentContext.hasAssessment
+                  {!isAuthenticated
+                    ? 'Please create a profile & log in to chat'
+                    : studentContext.hasAssessment
                     ? `Personalized • Top match: ${
                         studentContext.topMatches?.[0]?.title || 'Ready'
                       }`
-                    : 'General Career Guidance Mode'}
+                    : 'Ready • Take assessment for personalized advice'}
                 </p>
               </div>
             </div>
@@ -301,7 +332,9 @@ export default function CareerChatbot() {
                     <p className="text-sm font-bold">How can I guide you today?</p>
                   </div>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                    {studentContext.hasAssessment
+                    {!isAuthenticated
+                      ? 'Please create your student profile and log in first to unlock personalized AI career counseling. Send a message below to get started.'
+                      : studentContext.hasAssessment
                       ? 'I have your saved assessment profile (subjects, hobbies, skills, and career matches). Ask me anything about career roadmaps, skill gaps, or college choices.'
                       : 'Ask about any career field, stream choice, or skill roadmap. Complete the 5-step assessment for personalized advice.'}
                   </p>
@@ -359,7 +392,35 @@ export default function CareerChatbot() {
                     {isUser ? (
                       <p className="text-sm leading-relaxed">{msg.content}</p>
                     ) : (
-                      <FormattedMessage text={msg.content} />
+                      <div>
+                        <FormattedMessage text={msg.content} />
+                        {msg.requiresAuth && (
+                          <div className="mt-3 flex flex-wrap gap-2 border-t border-slate-100 pt-3">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setIsOpen(false)
+                                navigate('/register')
+                              }}
+                              className="btn-primary px-3 py-1.5 text-xs"
+                            >
+                              <UserPlus className="h-3.5 w-3.5" />
+                              <span>Create Profile</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setIsOpen(false)
+                                navigate('/login')
+                              }}
+                              className="btn-secondary px-3 py-1.5 text-xs"
+                            >
+                              <LogIn className="h-3.5 w-3.5" />
+                              <span>Login</span>
+                            </button>
+                          </div>
+                        )}
+                      </div>
                     )}
                   </div>
                 </div>
