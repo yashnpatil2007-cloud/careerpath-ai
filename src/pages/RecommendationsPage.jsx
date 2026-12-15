@@ -208,9 +208,9 @@ export default function RecommendationsPage() {
             </span>
           ) : (
             <span>
-              In this current academic milestone, matches are computed transparently using weighted
-              rules across your subjects, hobbies, skills, and personality preferences—structured
-              for future replacement by a trained Python Scikit-learn API.
+              Matches are computed transparently using weighted rules across your subjects,
+              hobbies, skills, and personality preferences—structured for seamless integration
+              with external ML prediction APIs.
             </span>
           )}
         </StatusAlert>

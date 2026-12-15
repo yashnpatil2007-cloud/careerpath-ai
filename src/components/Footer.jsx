@@ -30,7 +30,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/about" className="hover:text-white transition-colors">
-                  About Project
+                  About Us
                 </Link>
               </li>
               <li>
@@ -79,15 +79,15 @@ export default function Footer() {
               Architecture & ML Readiness
             </h3>
             <p className="mt-4 text-xs leading-relaxed text-slate-400">
-              Current milestone uses a transparent rule-based prototype engine paired with
-              Supabase authentication and PostgreSQL persistence, structured for seamless
-              integration with a Python Scikit-learn recommendation API.
+              Combines transparent multi-factor career matching, live AI counseling, and
+              Supabase PostgreSQL persistence, structured for seamless integration with ML
+              prediction APIs.
             </p>
           </div>
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-8 text-xs text-slate-400 sm:flex-row">
-          <p>© {new Date().getFullYear()} CareerPath AI. Academic Final-Year Engineering Project.</p>
+          <p>© {new Date().getFullYear()} CareerPath AI. All rights reserved.</p>
           <p>Built with React, Tailwind CSS, Recharts & Supabase</p>
         </div>
       </div>

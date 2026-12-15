@@ -60,9 +60,9 @@ export default function AboutPage() {
                 Helping Students Make Informed, Whole-Person Career Decisions
               </h1>
               <p className="mt-4 text-base leading-relaxed text-slate-600">
-                CareerPath AI is a final-year engineering project designed as a modern EdTech
-                SaaS platform. Our goal is to replace guesswork and one-size-fits-all career
-                advice with structured multi-factor student profiling.
+                CareerPath AI is a modern EdTech SaaS platform built to help students make
+                confident career choices by replacing guesswork and one-size-fits-all advice
+                with structured multi-factor student profiling.
               </p>
             </div>
 
@@ -131,10 +131,9 @@ export default function AboutPage() {
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
               CareerPath AI introduces a structured five-step assessment covering academic
               background, non-academic interests across six diverse categories, seven skill
-              proficiencies, and personality preferences. In this prototype milestone, a
-              transparent weighted scoring engine explains each career match, while student
-              profiles and assessments persist securely in Supabase—ready to connect with a
-              trained Scikit-learn model in the next phase.
+              proficiencies, and personality preferences. A transparent weighted scoring engine
+              explains each career match alongside live AI counseling, while student profiles
+              and assessments persist securely in Supabase.
             </p>
           </div>
         </div>
@@ -144,9 +143,9 @@ export default function AboutPage() {
       <section className="border-y border-slate-200 bg-white py-14 lg:py-16">
         <div className="container-page grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <h2 className="text-2xl font-bold text-navy-900">Project Objectives</h2>
+            <h2 className="text-2xl font-bold text-navy-900">Platform Objectives</h2>
             <p className="mt-2 text-sm text-slate-600">
-              Core milestones guiding the design and engineering of CareerPath AI:
+              Core principles guiding the design and engineering of CareerPath AI:
             </p>
             <ul className="mt-6 space-y-3.5">
               {OBJECTIVES.map((obj) => (

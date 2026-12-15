@@ -83,8 +83,8 @@ export default function ContactPage() {
               Get in Touch With the CareerPath AI Team
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-              Have questions about the student assessment, project architecture, or academic
-              collaboration? Send us a message below.
+              Have questions about the student assessment, career pathways, or institutional
+              partnerships? Send us a message below.
             </p>
           </div>
 
@@ -92,12 +92,12 @@ export default function ContactPage() {
             {/* Info Column */}
             <div className="space-y-5 lg:col-span-5">
               <div className="card-surface p-6">
-                <h2 className="text-base font-bold text-navy-900">Project Information</h2>
+                <h2 className="text-base font-bold text-navy-900">Platform Information</h2>
                 <div className="mt-5 space-y-4 text-sm text-slate-600">
                   <div className="flex items-start gap-3">
                     <Mail className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
                     <div>
-                      <p className="font-semibold text-navy-900">Academic Inquiries</p>
+                      <p className="font-semibold text-navy-900">General & Student Inquiries</p>
                       <p className="text-xs text-slate-500">
                         Submitted inquiries are stored in Supabase <code className="font-mono">contact_messages</code> when configured.
                       </p>

@@ -434,7 +434,7 @@ export default function HomePage() {
                   to="/about"
                   className="inline-flex items-center gap-2 rounded-lg border border-slate-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-800"
                 >
-                  <span>Learn About the Project</span>
+                  <span>Learn More About Us</span>
                 </Link>
               </div>
             </div>

@@ -2,7 +2,7 @@
 
 **Tagline:** *Discover Your Potential. Build Your Future.*
 
-CareerPath AI is a modern EdTech SaaS web application built as an academic final-year engineering project (40–50% working milestone). It delivers a complete, responsive frontend paired with Supabase Authentication, PostgreSQL persistence with Row Level Security (RLS), and a modular rule-based recommendation prototype structured for future integration with a Python/Scikit-learn Machine Learning API.
+CareerPath AI is a modern EdTech SaaS web application for holistic student career guidance. It combines a responsive React + Tailwind frontend, a Gemini-powered AI Career Counselor backend (Node.js/Express on Render), Supabase Authentication and PostgreSQL persistence with Row Level Security (RLS), and a modular rule-based recommendation engine structured for ML API integration.
 
 ---
 
